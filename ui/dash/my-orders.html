@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My orders GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+    <div class="page">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="restaurants.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="restaurants.html">Restaurants</a>
+                <a href="my-orders.html" class="active">My orders</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <h2 class="section-title">My orders</h2>
+
+        <button class="cancel-btn" id="refresh-orders" type="button" disabled>Refresh orders</button>
+        <p id="page-message" class="empty-msg" role="status">Loading orders...</p>
+        <section id="orders"></section>
+        <p id="empty-orders" class="empty-msg" hidden>You have no orders yet. Pick a restaurant to place your first one.</p>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="my-orders.js"></script>
+</body>
+</html>

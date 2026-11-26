@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+    <div class="page">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="restaurants.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="restaurants.html" class="active">Restaurants</a>
+                <a href="my-orders.html">My orders</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <a class="back-link" href="restaurants.html">&larr; Back to restaurants</a>
+
+        <!--Restaurant and menu data come from the selected backend restaurant.-->
+        <div class="menu-band band-boustan"></div>
+        <div class="menu-title">
+            <h1 id="restaurant-name">Menu</h1>
+            <span class="badge" id="restaurant-status"></span>
+        </div>
+        <p id="page-message" class="empty-msg" role="status">Loading menu...</p>
+        <form id="order-form">
+            <div id="menu-items"></div>
+            <div class="order-bar">
+                <a class="back-link" id="view-orders" href="my-orders.html" hidden>View My Orders</a>
+                <button class="login-btn place-btn" type="submit" disabled>Place order</button>
+            </div>
+        </form>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="menus.js"></script>
+</body>
+</html>

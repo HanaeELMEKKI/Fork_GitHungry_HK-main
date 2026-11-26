@@ -1,0 +1,120 @@
+/*Styles for courier dashboard (courier.html)
+Colors, fonts from login.css. 
+Top bar, badges from dashboard.css. 
+Buttons, banners from restaurant.css
+Console from orders.css*/
+
+/*Shows only sections that belong to current courier state*/
+#courier-app[data-view="offline"] [data-for]:not([data-for~="offline"]),
+#courier-app[data-view="idle"] [data-for]:not([data-for~="idle"]),
+#courier-app[data-view="offered"] [data-for]:not([data-for~="offered"]),
+#courier-app[data-view="assigned"] [data-for]:not([data-for~="assigned"]),
+#courier-app[data-view="carrying"] [data-for]:not([data-for~="carrying"]) {
+    display: none;
+}
+
+/*Courier state badges*/
+.badge-offline {
+    background: #eeeeee;
+    color: var(--text-grey);
+}
+
+.badge-idle {
+    background: #e6f6ec;
+    color: #1a7f45;
+}
+
+.badge-assigned {
+    background: #fff4e0;
+    color: #a86400;
+}
+
+.badge-carrying {
+    background: #e6eefc;
+    color: #1f4fa8;
+}
+
+/*Main card*/
+.courier-card {
+    max-width: 640px;
+    margin-bottom: 24px;
+    padding: 28px;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background: white;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.card-text {
+    margin: 10px 0 0;
+    color: var(--text-grey);
+    line-height: 1.5;
+}
+
+/*Order details*/
+.details {
+    margin: 20px 0 0;
+}
+
+.details div {
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.details dt {
+    color: var(--text-grey);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.details dd {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/*Progress: accepted, picked up, delivered*/
+.steps {
+    display: flex;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    flex: 1;
+    padding-top: 10px;
+    border-top: 4px solid var(--grey);
+    color: var(--text-grey);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#courier-app[data-view="assigned"] .step-1,
+#courier-app[data-view="carrying"] .step-1,
+#courier-app[data-view="carrying"] .step-2 {
+    border-top-color: var(--red);
+    color: #222222;
+}
+
+/*Buttons & hint under details*/
+.courier-card .card-buttons {
+    margin-top: 24px;
+}
+
+.hint {
+    margin: 12px 0 0;
+    color: var(--text-grey);
+    font-size: 13px;
+}
+
+

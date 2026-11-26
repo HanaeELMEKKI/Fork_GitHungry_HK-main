@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="32.4.1" type="device">
+  <diagram id="uml" name="D8 — Restaurant order commands">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1990" pageHeight="1510" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="D8 — Restaurant order commands" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;verticalAlign=middle;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1910" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderInvoker" value="RestaurantOrderInvoker" style="swimlane;html=0;startSize=42;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="680" y="100" width="630" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderInvoker-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="RestaurantOrderInvoker">
+          <mxGeometry x="0" y="42" width="630" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderInvoker-operations" value="+ execute(command): PlaceOrder.Result" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="RestaurantOrderInvoker">
+          <mxGeometry x="0" y="72" width="630" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderInvoker-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="RestaurantOrderInvoker">
+          <mxGeometry x="0" y="72" width="630" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderCommand" value="«interface»&#10;RestaurantOrderCommand" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="640" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderCommand-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="RestaurantOrderCommand">
+          <mxGeometry x="0" y="62" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderCommand-operations" value="+ restaurantName(): String&#10;+ orderId(): String&#10;+ targetState(): OrderState&#10;+ requestErrors(): List&lt;OrderError&gt;&#10;+ validate(order, queue): List&lt;OrderError&gt;&#10;+ execute(order): Transition&#10;+ onSuccess(order, queue): void" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="RestaurantOrderCommand">
+          <mxGeometry x="0" y="118" width="640" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderCommand-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="RestaurantOrderCommand">
+          <mxGeometry x="0" y="118" width="640" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PermissionCheck" value="«interface»&#10;RestaurantOrderInvoker.PermissionCheck" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="330" width="510" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="PermissionCheck-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="PermissionCheck">
+          <mxGeometry x="0" y="62" width="510" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PermissionCheck-operations" value="+ check(command): List&lt;OrderError&gt;" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="PermissionCheck">
+          <mxGeometry x="0" y="92" width="510" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="PermissionCheck-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="PermissionCheck">
+          <mxGeometry x="0" y="92" width="510" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="StateChangeListener" value="«interface»&#10;RestaurantOrderInvoker.StateChangeListener" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="330" width="560" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="StateChangeListener-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="StateChangeListener">
+          <mxGeometry x="0" y="62" width="560" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="StateChangeListener-operations" value="+ changed(before, after): void" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="StateChangeListener">
+          <mxGeometry x="0" y="92" width="560" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="StateChangeListener-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="StateChangeListener">
+          <mxGeometry x="0" y="92" width="560" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderRepository" value="«interface»&#10;OrderRepository" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="1240" width="490" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderRepository-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="OrderRepository">
+          <mxGeometry x="0" y="62" width="490" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderRepository-operations" value="+ findById(id): Order&#10;+ replace(expected, replacement): boolean" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="OrderRepository">
+          <mxGeometry x="0" y="92" width="490" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderRepository-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="OrderRepository">
+          <mxGeometry x="0" y="92" width="490" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PreparationQueue" value="PreparationQueue" style="swimlane;html=0;startSize=42;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1240" width="550" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="PreparationQueue-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="PreparationQueue">
+          <mxGeometry x="0" y="42" width="550" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="PreparationQueue-operations" value="+ enqueue(order): void&#10;+ head(restaurant): Long&#10;+ removeHead(restaurant, id): boolean" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="PreparationQueue">
+          <mxGeometry x="0" y="79" width="550" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="PreparationQueue-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="PreparationQueue">
+          <mxGeometry x="0" y="79" width="550" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Order" value="«record»&#10;Order" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1240" width="540" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="Order-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="Order">
+          <mxGeometry x="0" y="62" width="540" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="Order-operations" value="+ transitionTo(target): Transition" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="Order">
+          <mxGeometry x="0" y="97" width="540" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Order-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="Order">
+          <mxGeometry x="0" y="97" width="540" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AcceptOrder" value="«record»&#10;AcceptOrder" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="880" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="AcceptOrder-attributes" value="+ restaurantName: String&#10;+ orderId: String" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="AcceptOrder">
+          <mxGeometry x="0" y="62" width="440" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="AcceptOrder-operations" value="+ targetState(): OrderState&#10;+ onSuccess(order, queue): void" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="AcceptOrder">
+          <mxGeometry x="0" y="138" width="440" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="AcceptOrder-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="AcceptOrder">
+          <mxGeometry x="0" y="138" width="440" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="AcceptOrder" target="RestaurantOrderCommand">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="760" />
+              <mxPoint x="360" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RejectOrder" value="«record»&#10;RejectOrder" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="510" y="880" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="RejectOrder-attributes" value="+ restaurantName: String&#10;+ orderId: String&#10;+ reason: String" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="RejectOrder">
+          <mxGeometry x="0" y="62" width="440" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="RejectOrder-operations" value="+ execute(order): Transition" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="RejectOrder">
+          <mxGeometry x="0" y="162" width="440" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="RejectOrder-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="RejectOrder">
+          <mxGeometry x="0" y="162" width="440" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="RejectOrder" target="RestaurantOrderCommand">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="760" />
+              <mxPoint x="360" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="StartPreparing" value="«record»&#10;StartPreparing" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="990" y="880" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="StartPreparing-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="StartPreparing">
+          <mxGeometry x="0" y="62" width="440" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="StartPreparing-operations" value="+ validate(order, queue): List&lt;OrderError&gt;&#10;+ onSuccess(order, queue): void" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="StartPreparing">
+          <mxGeometry x="0" y="138" width="440" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="StartPreparing-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="StartPreparing">
+          <mxGeometry x="0" y="138" width="440" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="StartPreparing" target="RestaurantOrderCommand">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="760" />
+              <mxPoint x="360" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MarkReady" value="«record»&#10;MarkReady" style="swimlane;html=0;startSize=62;horizontal=1;rounded=0;collapsible=0;container=1;recursiveResize=0;fillColor=#f1f3f5;swimlaneFillColor=#ffffff;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="880" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="MarkReady-attributes" value="" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="MarkReady">
+          <mxGeometry x="0" y="62" width="440" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="MarkReady-operations" value="+ targetState(): OrderState" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Courier New;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="MarkReady">
+          <mxGeometry x="0" y="162" width="440" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MarkReady-separator" value="" style="shape=rect;fillColor=#30343b;strokeColor=none;" vertex="1" parent="MarkReady">
+          <mxGeometry x="0" y="162" width="440" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="MarkReady" target="RestaurantOrderCommand">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="760" />
+              <mxPoint x="360" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="invokes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="RestaurantOrderInvoker" target="RestaurantOrderCommand">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="250" />
+              <mxPoint x="360" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="every request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.55;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="RestaurantOrderInvoker" target="PermissionCheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="after success" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="RestaurantOrderInvoker" target="StateChangeListener">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1184" y="265" />
+              <mxPoint x="1650" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="stores" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="RestaurantOrderInvoker" target="OrderRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1960" y="155" />
+              <mxPoint x="1960" y="1310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="RestaurantOrderInvoker" target="PreparationQueue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1940" y="185" />
+              <mxPoint x="1940" y="1460" />
+              <mxPoint x="995" y="1460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="receiver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="RestaurantOrderCommand" target="Order">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="10" y="530" />
+              <mxPoint x="10" y="1310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="enqueues" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="AcceptOrder" target="PreparationQueue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="1160" />
+              <mxPoint x="870" y="1160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" value="checks and removes head" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#30343b;strokeWidth=1.5;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="StartPreparing" target="PreparationQueue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,14 @@
+.git
+.claude
+.serena
+.idea
+.vscode
+.DS_Store
+**/.DS_Store
+target
+output
+tmp
+docs
+instructions
+planning
+*.class

@@ -1,0 +1,116 @@
+/*Styles for the Pricing & History page (history.html)
+Colors, fonts from login.css.
+Top bar, badges from dashboard.css.
+Order badges, console from orders.css.
+Buttons from restaurant.css*/
+
+/*Shows only sections that belong to the logged-in role*/
+#history-app[data-role="customer"] [data-for]:not([data-for~="customer"]),
+#history-app[data-role="restaurant"] [data-for]:not([data-for~="restaurant"]),
+#history-app[data-role="courier"] [data-for]:not([data-for~="courier"]),
+#history-app[data-role="operator"] [data-for]:not([data-for~="operator"]) {
+    display: none;
+}
+
+/*Couriers cannot see charges, and only delivered their own orders*/
+#history-app[data-role="courier"] .col-total,
+#history-app[data-role="courier"] .col-courier {
+    display: none;
+}
+
+/*Delivered orders open their summary when clicked*/
+.history-table tr.has-summary {
+    cursor: pointer;
+}
+
+.history-table tr.selected td {
+    background: #fff4f4;
+}
+
+/*Refunded badge*/
+.badge-refunded {
+    background: #eeeeee;
+    color: var(--text-grey);
+}
+
+/*Order summary card*/
+.summary-card {
+    max-width: 640px;
+    margin-bottom: 40px;
+    padding: 28px;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background: white;
+}
+
+.summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.summary-row[hidden] {
+    display: none;
+}
+
+.summary-row.total {
+    border-top: 3px solid var(--red);
+    border-bottom: none;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.summary-row.refund {
+    color: var(--dark-red);
+    font-weight: 600;
+}
+
+.summary-card .card-buttons {
+    margin-top: 16px;
+}
+
+/*History & ledger tables*/
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th {
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--red);
+    color: var(--text-grey);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.history-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.history-table .amount {
+    text-align: right;
+}
+
+.refund-amount {
+    color: var(--dark-red);
+    font-weight: 600;
+}

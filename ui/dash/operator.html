@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+    <link rel="stylesheet" href="restaurant.css">
+    <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="operator.css">
+</head>
+<body>
+    <div class="page">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="operator.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="operator.html" class="active">Operator</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <!--Title & Reset-->
+        <div class="board-header">
+            <div class="menu-title">
+                <h1>Operator dashboard</h1>
+            </div>
+            <details class="reset-box">
+                <summary>Reset simulator</summary>
+                <div class="reset-confirm">
+                    <p>This restores the initial accounts, orders, queues, couriers and billing data.</p>
+                    <button class="action-btn" type="button" id="reset-btn" disabled>Yes, reset</button>
+                </div>
+            </details>
+        </div>
+
+        <p id="page-message" class="empty-msg" role="status"></p>
+
+        <!--Restaurants: pause or reopen any restaurant-->
+        <section>
+            <h2 class="section-title">Restaurants</h2>
+            <div class="table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Restaurant</th>
+                            <th>Status</th>
+                            <th>Awaiting dispatch</th>
+                            <th class="actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="restaurant-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!--Real dispatch queue entries and stalled READY orders held by OFFLINE couriers.-->
+        <section>
+            <h2 class="section-title">Delivery orders</h2>
+            <div class="table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Restaurant</th>
+                            <th>Status</th>
+                            <th>Courier</th>
+                            <th>Queue position</th>
+                            <th class="actions">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stalled-rows"></tbody>
+                </table>
+            </div>
+            <p class="empty-msg" id="stalled-empty" hidden>No queued orders or ready courier assignments.</p>
+        </section>
+
+        <p class="card-note">A ready order is stalled when its assigned courier is offline. Reassignment offers it to the nearest idle courier, or queues it when none is idle.</p>
+
+        <!--All orders and ledgers from Pricing & History page-->
+        <section>
+            <h2 class="section-title">Orders &amp; billing</h2>
+            <p class="card-note">See every order and the billing ledger.</p>
+            <a class="action-btn link-btn" href="history.html">Open Pricing &amp; History</a>
+        </section>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="operator.js"></script>
+</body>
+</html>

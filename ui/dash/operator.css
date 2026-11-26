@@ -1,0 +1,96 @@
+/*Styles for the operator dashboard (operator.html)
+Colors, fonts from login.css.
+Top bar, badges from dashboard.css.
+Order badges, console from orders.css.
+Buttons from restaurant.css.
+Tables from history.css*/
+
+/*Table buttons*/
+.history-table .actions {
+    text-align: right;
+}
+
+.row-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.row-buttons .pause-btn,
+.row-buttons .action-btn,
+.row-buttons .cancel-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+/*Disabled buttons*/
+.pause-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pause-btn:disabled:hover {
+    border-color: var(--grey);
+    color: #222222;
+}
+
+.note {
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+/*Reset button with confirmation box*/
+.reset-box {
+    position: relative;
+}
+
+.reset-box summary {
+    padding: 10px 22px;
+    border: 1px solid var(--red);
+    border-radius: 30px;
+    color: var(--red);
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+}
+
+.reset-box summary::-webkit-details-marker {
+    display: none;
+}
+
+.reset-box summary:hover,
+.reset-box[open] summary {
+    background: var(--red);
+    color: white;
+}
+
+.reset-confirm {
+    position: absolute;
+    right: 0;
+    top: 54px;
+    z-index: 5;
+    width: 300px;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    background: white;
+}
+
+.reset-confirm p {
+    margin: 0 0 14px;
+    color: var(--text-grey);
+    line-height: 1.5;
+}
+
+/*Orders & billing link*/
+.card-note {
+    margin: 0 0 16px;
+    color: var(--text-grey);
+}
+
+.link-btn {
+    display: inline-block;
+    margin-bottom: 40px;
+    text-decoration: none;
+}

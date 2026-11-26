@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+    <link rel="stylesheet" href="restaurant.css">
+</head>
+<body>
+    <div class="page wide">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="restaurant-orders.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="restaurant-orders.html" class="active">Orders</a>
+                <a href="restaurant-menu.html">Menu</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <!--Restaurant name, status and pause button-->
+        <div class="board-header">
+            <div class="menu-title">
+                <h1 id="restaurant-name">Orders</h1>
+                <span class="badge" id="status-badge"></span>
+            </div>
+            <button class="pause-btn" type="button" id="pause-btn" hidden disabled>Pause restaurant</button>
+        </div>
+
+        <!--Shown when restaurant is paused-->
+        <p class="pause-banner" id="pause-banner" hidden>New orders are paused. Finish the orders below. Reopening requires an operator.</p>
+
+        <button class="pause-btn" id="refresh-orders" type="button" disabled>Refresh orders</button>
+        <p id="page-message" class="empty-msg" role="status">Loading orders...</p>
+        <!--The backend validates transitions and preparation order.-->
+        <section class="board">
+            <div class="column" data-state="placed">
+                <div class="column-header"><h2>New</h2><span class="count">0</span></div>
+                <div class="column-orders"></div>
+            </div>
+            <div class="column" data-state="accepted">
+                <div class="column-header"><h2>Queue</h2><span class="count">0</span></div>
+                <div class="column-orders"></div>
+            </div>
+            <div class="column" data-state="preparing">
+                <div class="column-header"><h2>Preparing</h2><span class="count">0</span></div>
+                <div class="column-orders"></div>
+            </div>
+            <div class="column" data-state="ready">
+                <div class="column-header"><h2>Ready</h2><span class="count">0</span></div>
+                <div class="column-orders"></div>
+            </div>
+        </section>
+        <section id="past-orders" hidden>
+            <h2 class="section-title">Past orders</h2>
+            <div id="terminal-orders"></div>
+        </section>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="restaurant-orders.js"></script>
+</body>
+</html>

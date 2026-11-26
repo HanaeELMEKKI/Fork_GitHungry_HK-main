@@ -1,0 +1,9 @@
+# The Spring Boot app serves both the API and the ui/ pages, so a single service runs the whole project
+services:
+  app:
+    build:
+      context: .
+      args:
+        JAVA_VERSION: 21
+    ports:
+      - "8080:8080"

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+    <link rel="stylesheet" href="restaurant.css">
+    <link rel="stylesheet" href="map.css">
+</head>
+<body>
+    <!--Data-role options: customer, restaurant, courier, operator-->
+    <div class="page" id="map-app" data-role="customer">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="map.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html" class="active">Map</a>
+                <a href="restaurants.html" data-for="customer">Restaurants</a>
+                <a href="my-orders.html" data-for="customer">My orders</a>
+                <a href="restaurant-orders.html" data-for="restaurant">Orders</a>
+                <a href="restaurant-menu.html" data-for="restaurant">Menu</a>
+                <a href="courier.html" data-for="courier">Delivery</a>
+                <a href="operator.html" data-for="operator">Operator</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <h1>City map</h1>
+        <p class="subtitle">Restaurants and couriers across the city.</p>
+
+        <p id="page-message" class="empty-msg" role="status"></p>
+
+        <div class="map-layout">
+
+            <!--City map: restaurant markers and courier markers are placed here-->
+            <div class="map-panel">
+                <section class="map-canvas" id="map-canvas" aria-label="City map">
+                    <p class="map-empty" id="map-empty">No locations to show yet.</p>
+                    <!--Live markers stay above the reserved legend area in the map panel.-->
+                </section>
+                <div class="map-legends" aria-label="Map legends">
+
+                    <!--Legend for the queue colors-->
+                    <div class="map-legend">
+                        <span class="legend-item"><span class="marker-dot dot-short"></span>Short</span>
+                        <span class="legend-item"><span class="marker-dot dot-building"></span>Building (3-5)</span>
+                        <span class="legend-item"><span class="marker-dot dot-long"></span>Long (6+ or paused)</span>
+                    </div>
+
+                    <!--Legend for the courier states-->
+                    <div class="map-legend legend-couriers">
+                        <span class="legend-item"><span class="courier-dot courier-idle"></span>Idle</span>
+                        <span class="legend-item"><span class="courier-dot courier-assigned"></span>Assigned</span>
+                        <span class="legend-item"><span class="courier-dot courier-carrying"></span>Carrying</span>
+                    </div>
+                </div>
+            </div>
+
+            <!--Side column: info area and details panel-->
+            <aside class="side-column">
+
+                <!--Info area-->
+                <div class="info-card">
+                    <h2 class="card-title">Dashboard info</h2>
+                    <div class="info-row"><span>Logged in as</span><span id="info-email">-</span></div>
+                    <div class="info-row"><span>Role</span><span id="info-role">-</span></div>
+                    <div class="info-row"><span>Selected restaurant</span><span id="info-restaurant">None selected</span></div>
+
+                    <!--Quick stats of the selected restaurant-->
+                    <div class="stats">
+                        <div class="stat"><strong id="stat-queued">-</strong><span>Queued</span></div>
+                        <div class="stat"><strong id="stat-preparing">-</strong><span>Preparing</span></div>
+                        <div class="stat"><strong id="stat-ready">-</strong><span>Ready</span></div>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="labels-toggle" checked>
+                        <span>Show labels on the map</span>
+                    </label>
+
+                    <!--Operator only: restores the initial scenario-->
+                    <details class="reset-inline" data-for="operator">
+                        <summary>Reset simulator</summary>
+                        <p>This restores the initial accounts, orders, queues, couriers and billing data.</p>
+                        <button class="action-btn" type="button" id="reset-btn" disabled>Yes, reset</button>
+                    </details>
+                </div>
+
+                <!--Details panel: filled when a restaurant is selected-->
+                <div class="info-card" id="details-panel">
+                    <h2 class="card-title">Restaurant details</h2>
+                    <p class="card-text">Select a restaurant on the map to see its status and dispatch queue.</p>
+                </div>
+
+                <div class="info-card restaurant-detail" id="restaurant-detail" hidden></div>
+
+            </aside>
+        </div>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+    <link rel="stylesheet" href="restaurant.css">
+    <link rel="stylesheet" href="courier.css">
+</head>
+<body>
+    <!--Data-view options: offline, idle, offered, assigned, carrying-->
+    <div class="page" id="courier-app" data-view="offline">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="courier.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="courier.html" class="active">Delivery</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <!--Title, courier state & duty buttons-->
+        <div class="board-header">
+            <div class="menu-title">
+                <h1>Courier dashboard</h1>
+                <span id="duty-status"></span>
+                <span class="badge badge-offline" id="state-badge">Loading</span>
+            </div>
+            <button class="action-btn" type="button" id="go-on-duty" disabled data-for="offline" hidden>Go on duty</button>
+            <button class="pause-btn" type="button" id="go-off-duty" disabled data-for="idle offered assigned carrying" hidden>Go off duty</button>
+        </div>
+
+        <!--Shown while carrying, courier can't go offline-->
+        <p class="pause-banner" data-for="carrying" hidden>You are carrying an order. Deliver it before going off duty.</p>
+
+        <p id="page-message" class="empty-msg" role="status"></p>
+
+        <!--No order, offline-->
+        <section class="courier-card" data-for="offline" hidden>
+            <h2 class="card-title">You are off duty</h2>
+            <p class="card-text">Go on duty to start receiving orders.</p>
+        </section>
+
+        <!--No order, idle-->
+        <section class="courier-card" data-for="idle" hidden>
+            <h2 class="card-title">Waiting for an order</h2>
+            <p class="card-text">Orders are offered automatically to an eligible idle courier. You will see the offer here as soon as one is ready.</p>
+        </section>
+
+        <!--Offered, assigned or carrying, order details are the same-->
+        <section class="courier-card" data-for="offline offered assigned carrying" hidden>
+            <div class="order-top">
+                <h2 class="card-title" data-for="offered" hidden>New order offered</h2>
+                <h2 class="card-title" data-for="offline assigned carrying" hidden>Your current order</h2>
+                <span class="badge badge-ready" data-for="offline assigned carrying" hidden id="order-badge">ready</span>
+            </div>
+
+            <dl class="details">
+                <div>
+                    <dt>Order</dt>
+                    <dd id="order-id">-</dd>
+                </div>
+                <div>
+                    <dt>Pick up from</dt>
+                    <dd id="order-restaurant">-</dd>
+                </div>
+                <div>
+                    <dt>Deliver to</dt>
+                    <dd id="order-customer">-</dd>
+                </div>
+                <div>
+                    <dt>Items</dt>
+                    <dd id="order-items">-</dd>
+                </div>
+            </dl>
+
+            <!--Offer buttons-->
+            <div class="card-buttons" data-for="offered" hidden>
+                <button class="action-btn" type="button" id="accept-offer" disabled>Accept order</button>
+                <button class="cancel-btn" type="button" id="decline-offer" disabled>Decline</button>
+            </div>
+
+            <!--Delivery progress-->
+            <ol class="steps" data-for="assigned carrying" hidden>
+                <li class="step step-1">Accepted</li>
+                <li class="step step-2">Picked up</li>
+                <li class="step step-3">Delivered</li>
+            </ol>
+
+            <!--Pickup & Delivery-->
+            <div class="card-buttons" data-for="assigned carrying" hidden>
+                <button class="action-btn" type="button" id="confirm-pickup" disabled>Confirm pickup</button>
+                <button class="action-btn" type="button" id="confirm-delivery" disabled>Confirm delivery</button>
+            </div>
+            <p class="hint" data-for="assigned carrying" hidden>Pickup unlocks when the restaurant marks the order ready. Delivery unlocks after pickup.</p>
+        </section>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="courier.js"></script>
+</body>
+</html>

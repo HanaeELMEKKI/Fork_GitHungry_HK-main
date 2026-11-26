@@ -1,0 +1,291 @@
+/*Styles for restaurant owner's pages (restaurant-orders.html & restaurant-menu.html).
+Colors, fonts come from login.css. Top bar, badges come from dashboard.css. Console comes from orders.css*/
+
+/*Wider page so 4 columns fit*/
+.page.wide {
+    max-width: 1200px;
+}
+
+/*Header*/
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.board-header .menu-title {
+    margin: 0;
+}
+
+.pause-btn {
+    padding: 10px 22px;
+    background: white;
+    color: #222222;
+    border: 1px solid var(--grey);
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.pause-btn:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/*Banner for when restaurant is paused*/
+.pause-banner {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #fff4e0;
+    color: #a86400;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/*Board: 4 columns*/
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.column {
+    padding: 16px;
+    background: #f7f7f7;
+    border-radius: 16px;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.column-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.count {
+    min-width: 24px;
+    padding: 2px 8px;
+    background: #222222;
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/*Order cards inside columns*/
+.column .order-card {
+    margin-bottom: 12px;
+    padding: 14px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+}
+
+.column .order-id {
+    font-size: 16px;
+}
+
+.order-time {
+    color: var(--text-grey);
+    font-size: 13px;
+}
+
+.queue-position {
+    margin: 6px 0 0;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.waiting-note {
+    margin: 12px 0 0;
+    color: var(--text-grey);
+    font-size: 13px;
+}
+
+/*Buttons on the cards*/
+.card-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.action-btn {
+    padding: 8px 16px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background: var(--dark-red);
+}
+
+.action-btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+}
+
+/*Reject*/
+.reject-box {
+    margin: 0;
+}
+
+.reject-box summary {
+    padding: 8px 16px;
+    background: white;
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+}
+
+.reject-box summary::-webkit-details-marker {
+    display: none;
+}
+
+.reject-box summary:hover {
+    background: var(--red);
+    color: white;
+}
+
+.reject-box[open] {
+    width: 100%;
+}
+
+.reject-box textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid var(--grey);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.reject-box textarea:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+/*Menu management page*/
+.menu-edit-head,
+.menu-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 150px;
+    gap: 16px;
+    align-items: center;
+}
+
+.menu-edit-head {
+    margin-top: 24px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--red);
+    color: var(--text-grey);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.menu-edit-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.menu-edit-row input,
+.menu-edit-row select {
+    padding: 8px 0;
+    font-size: 16px;
+}
+
+/*Add new item box*/
+.add-item {
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+}
+
+.add-item summary {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.add-item textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid var(--grey);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.add-item textarea:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+.add-item .login-btn {
+    width: auto;
+    padding: 12px 32px;
+    margin-top: 24px;
+}
+
+/*Dietary tag checkboxes*/
+.tag-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 10px;
+}
+
+.tag-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: #222222;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.tag-options input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    border: none;
+}
+
+/*Keep the supported Add Item fields in the existing form layout.*/
+#add-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+#past-orders { margin-top: 28px; }

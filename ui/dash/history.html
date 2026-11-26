@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing &amp; History GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+    <link rel="stylesheet" href="restaurant.css">
+    <link rel="stylesheet" href="history.css">
+</head>
+<body>
+    <!--Data-role options: customer, restaurant, courier, operator-->
+    <div class="page" id="history-app" data-role="customer">
+
+        <!--Top bar-->
+        <header class="topbar">
+            <a class="topbar-logo" href="history.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="restaurants.html" data-for="customer">Restaurants</a>
+                <a href="my-orders.html" data-for="customer">My orders</a>
+                <a href="restaurant-orders.html" data-for="restaurant">Orders</a>
+                <a href="restaurant-menu.html" data-for="restaurant">Menu</a>
+                <a href="courier.html" data-for="courier">Delivery</a>
+                <a href="operator.html" data-for="operator">Operator</a>
+                <a href="history.html" class="active">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <!--Title with what this role can see-->
+        <h1>Pricing &amp; History</h1>
+        <p class="subtitle" data-for="customer">Your orders and charges.</p>
+        <p class="subtitle" data-for="restaurant">Orders placed at your restaurant.</p>
+        <p class="subtitle" data-for="courier">Deliveries you carried.</p>
+        <p class="subtitle" data-for="operator">All orders and billing ledgers.</p>
+
+        <p id="page-message" class="empty-msg" role="status"></p>
+
+        <!--Order summary, shown after delivery. Click a delivered order in the history to see its summary-->
+        <section data-for="customer operator" id="summary-section" hidden>
+            <h2 class="section-title">Order summary</h2>
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="order-id" id="summary-title"></span>
+                    <span class="badge" id="summary-state"></span>
+                </div>
+
+                <div class="summary-row"><span>Delivered</span><span id="summary-delivered"></span></div>
+                <div id="summary-lines"></div>
+                <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal"></span></div>
+                <div class="summary-row"><span>Delivery fee</span><span id="summary-delivery"></span></div>
+                <div class="summary-row"><span>Service fee</span><span id="summary-service"></span></div>
+                <div class="summary-row"><span>Small-order surcharge</span><span id="summary-surcharge"></span></div>
+                <div class="summary-row total"><span>Total</span><span id="summary-total"></span></div>
+                <div class="summary-row refund" id="summary-refund" hidden><span>Refunded</span><span id="summary-refund-amount"></span></div>
+
+                <!--Operator only. Refund is saved as separate ledger entry-->
+                <div class="card-buttons" data-for="operator">
+                    <button class="cancel-btn" type="button" id="refund-btn" hidden>Refund order</button>
+                </div>
+            </div>
+        </section>
+
+        <!--Order history, same table for every role-->
+        <section>
+            <h2 class="section-title">Order history</h2>
+            <div class="table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Restaurant</th>
+                            <th>State</th>
+                            <th>Date</th>
+                            <th class="col-courier">Courier</th>
+                            <th class="amount col-total">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-rows"></tbody>
+                </table>
+            </div>
+            <p class="empty-msg" id="history-empty" hidden>No orders yet.</p>
+        </section>
+
+        <!--Billing ledger, operator only -->
+        <section data-for="operator">
+            <h2 class="section-title">Billing ledger</h2>
+            <div class="table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Entry</th>
+                            <th>Order</th>
+                            <th>Type</th>
+                            <th>Final state</th>
+                            <th>Placed</th>
+                            <th>Delivered</th>
+                            <th>Recorded</th>
+                            <th class="amount">Subtotal</th>
+                            <th class="amount">Fees</th>
+                            <th class="amount">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-rows"></tbody>
+                </table>
+            </div>
+            <p class="empty-msg" id="ledger-empty" hidden>No charges yet.</p>
+        </section>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="history.js"></script>
+    
+</body>
+</html>

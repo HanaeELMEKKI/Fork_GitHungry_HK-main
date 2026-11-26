@@ -1,0 +1,321 @@
+/*Extra styles for logged-in pages (restaurants & menus) 
+Colors, font, headings and the logo come from login.css*/
+
+/*Page wrapper*/
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/*Topbar*/
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.topbar-logo img {
+    height: 36px;
+}
+
+.topbar-logo span {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+.logout-link {
+    color: var(--red);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/*Hero: big panel on top of restaurants page*/
+.hero {
+    padding: 56px 48px;
+    margin-bottom: 48px;
+    border-radius: 24px;
+    color: white;
+    /*Dark background with red circle at the bottom-right corner */
+    background:
+        radial-gradient(circle at 95% 130%, var(--red) 0, var(--red) 30%, transparent 30.5%),
+        #141414;
+}
+
+.hero-label {
+    margin: 0 0 16px;
+    color: #ff6b73;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 600px;
+    margin: 0 0 16px;
+    font-size: 52px;
+    line-height: 1.05;
+}
+
+.hero p:not(.hero-label) {
+    max-width: 480px;
+    margin: 0 0 28px;
+    color: #d0d0d0;
+    line-height: 1.5;
+}
+
+/*Buttons*/
+.view-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--red);
+    color: white;
+    border-radius: 30px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.view-btn:hover {
+    background: var(--dark-red);
+}
+
+.unavailable {
+    background: #999999;
+    cursor: default;
+}
+
+.unavailable:hover {
+    background: #999999;
+}
+
+/*Section titles*/
+.section-title {
+    margin: 0 0 20px;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/*Status badges (Open, Sold out)*/
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.badge-open {
+    background: #e6f6ec;
+    color: #1a7f45;
+}
+
+.badge-sold-out {
+    background: #eeeeee;
+    color: var(--text-grey);
+}
+
+/*Restaurants page: grid of cards*/
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+}
+
+.restaurant-card {
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background: white;
+}
+
+/*Top picture of each card*/
+.card-cover {
+    position: relative;
+    height: 170px;
+    background-size: cover;
+    background-position: center;
+}
+
+/*Picture fills the whole cover*/
+.cover-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/*Small white logo overlapping picture*/
+.card-logo {
+    position: absolute;
+    left: 20px;
+    bottom: -28px;
+    padding: 8px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.card-logo img {
+    display: block;
+    height: 44px;
+}
+
+.card-body {
+    padding: 44px 20px 22px;
+}
+
+.card-body h3 {
+    margin: 0 0 14px;
+    font-size: 22px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+/*Menu page: colored band with the restaurant logo*/
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--text-grey);
+    text-decoration: none;
+}
+
+.menu-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    border-radius: 24px;
+}
+
+.menu-band img {
+    height: 100px;
+}
+
+.band-boustan {
+    background: white;
+    border: 1px solid #e8e8e8;
+}
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 8px;
+}
+
+.menu-title h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+/*Menu categories and items*/
+.menu-category {
+    margin: 40px 0 4px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--red);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.menu-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-item-name {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.menu-item-price {
+    font-weight: 800;
+}
+
+/*Sold-out items*/
+.menu-item.sold-out .menu-item-name,
+.menu-item.sold-out .menu-item-price {
+    color: #aaaaaa;
+}
+
+/*Click-to-expand details*/
+details {
+    margin-top: 8px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ingredients {
+    margin: 10px 0 0;
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+/*Top bar navigation links*/
+.topbar-nav {
+    display:flex;
+    gap: 28px;
+}
+
+.topbar-nav a {
+    padding-bottom: 4px;
+    color: var(--text-grey);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+}
+
+.topbar-nav a:hover,
+.topbar-nav a.active {
+    color: #222222;
+    border-bottom-color: var(--red);
+}
+
+/*Neutral branding for restaurants without a matching local photo.*/
+.neutral-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f7f7;
+    color: var(--text-grey);
+    font-size: 24px;
+    font-weight: 800;
+}
+#page-message { white-space: pre-line; }
+.order-bar { gap: 20px; align-items: center; }

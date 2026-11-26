@@ -1,0 +1,363 @@
+GET /api/restaurants [no session]  -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+GET /api/restaurants [customer]  -> 200 {"ok":true,"restaurants":[{"name":"Boustan","status":"open"}]}
+GET /api/restaurants?restaurant-name=Missing [customer]  -> 200 {"ok":true,"restaurants":[{"name":"Boustan","status":"open"}]}
+GET /api/restaurants [restaurant]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/restaurants?restaurant-name=Missing [restaurant]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/restaurants [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/restaurants?restaurant-name=Missing [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/restaurants [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/restaurants?restaurant-name=Missing [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants [customer]  -> 405 Allow=GET {"ok":false,"errors":[{"field":"request","message":"Use GET for this endpoint."}]}
+GET /api/restaurants/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+GET /api/menus [no session]  -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+GET /api/menus [customer]  -> 400 {"ok":false,"errors":[{"field":"permission","message":"A restaurant name and no order target are required."}]}
+GET /api/menus?restaurant-name=Missing [customer]  -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+GET /api/menus [restaurant]  -> 400 {"ok":false,"errors":[{"field":"permission","message":"A restaurant name and no order target are required."}]}
+GET /api/menus?restaurant-name=Missing [restaurant]  -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+GET /api/menus [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/menus?restaurant-name=Missing [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/menus [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/menus?restaurant-name=Missing [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus [customer]  -> 405 Allow=GET {"ok":false,"errors":[{"field":"request","message":"Use GET for this endpoint."}]}
+GET /api/menus/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+GET /api/orders/mine [no session]  -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+GET /api/orders/mine [customer]  -> 200 {"ok":true,"orders":[]}
+GET /api/orders/mine?restaurant-name=Missing [customer]  -> 200 {"ok":true,"orders":[]}
+GET /api/orders/mine [restaurant]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/mine?restaurant-name=Missing [restaurant]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/mine [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/mine?restaurant-name=Missing [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/mine [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/mine?restaurant-name=Missing [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/mine [customer]  -> 405 Allow=GET {"ok":false,"errors":[{"field":"request","message":"Use GET for this endpoint."}]}
+GET /api/orders/mine/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+GET /api/orders/restaurant [no session]  -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+GET /api/orders/restaurant [customer]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/restaurant?restaurant-name=Missing [customer]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/restaurant [restaurant]  -> 200 {"ok":true,"orders":[]}
+GET /api/orders/restaurant?restaurant-name=Missing [restaurant]  -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+GET /api/orders/restaurant [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/restaurant?restaurant-name=Missing [courier]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/restaurant [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/restaurant?restaurant-name=Missing [operator]  -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/restaurant [customer]  -> 405 Allow=GET {"ok":false,"errors":[{"field":"request","message":"Use GET for this endpoint."}]}
+GET /api/orders/restaurant/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders [customer] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/orders [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/orders [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/orders [restaurant] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [courier] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [operator] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/cancel [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/cancel [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/cancel [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/cancel [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/cancel [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/cancel [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/cancel [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/cancel [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/cancel [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/cancel [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/cancel [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/cancel [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/cancel [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/cancel [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/cancel [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/cancel/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/cancel [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/cancel [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/accept [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/accept [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/accept [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/accept [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/accept [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/accept [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/accept [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/accept [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/accept [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/accept [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/accept [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/accept [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/accept [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/accept [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/accept [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/accept/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/accept [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/accept [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/reject [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/reject [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reject [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reject [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reject [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reject [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/reject [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/reject [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reject [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reject [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reject [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reject [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reject [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/reject [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/reject [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/reject/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/reject [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/reject [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/prepare [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/prepare [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/prepare [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/prepare [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/prepare [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/prepare [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/prepare [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/prepare [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/prepare [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/prepare [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/prepare [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/prepare [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/prepare [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/prepare [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/prepare [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/prepare/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/prepare [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/prepare [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/ready [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/ready [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/ready [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/ready [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/ready [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/ready [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/ready [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/ready [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/ready [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/ready [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/ready [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/ready [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/ready [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/ready [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/ready [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/ready/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/ready [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/ready [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/pickup [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/pickup [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/pickup [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/pickup [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/pickup [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/pickup [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/pickup [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/pickup [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/pickup [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 200 {"ok":false,"errors":[{"field":"state","message":"This order is not assigned to you."}]}
+POST /api/orders/pickup [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 200 {"ok":false,"errors":[{"field":"state","message":"This order is not assigned to you."}]}
+POST /api/orders/pickup [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/pickup [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/pickup [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/pickup [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/pickup [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/pickup/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/pickup [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/pickup [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/delivery [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/delivery [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/delivery [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/delivery [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/delivery [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/delivery [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/delivery [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/delivery [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/delivery [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 200 {"ok":false,"errors":[{"field":"state","message":"This order is not assigned to you."}]}
+POST /api/orders/delivery [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 200 {"ok":false,"errors":[{"field":"state","message":"This order is not assigned to you."}]}
+POST /api/orders/delivery [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/delivery [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/delivery [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/delivery [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/delivery [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/delivery/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/delivery [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/delivery [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/refund [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/refund [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/refund [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/refund [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/refund [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/refund [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/refund [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/refund [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/refund [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/refund [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/refund [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/refund [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/refund [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+GET /api/orders/refund [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/refund [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/refund/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/refund [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/refund [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/offer/accept [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/offer/accept [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [restaurant] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [courier] restaurant-name=Missing&order-id=abc -> 200 {"ok":false,"errors":[{"field":"offer","message":"You have no order offer."}]}
+POST /api/orders/offer/accept [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 200 {"ok":false,"errors":[{"field":"offer","message":"You have no order offer."}]}
+POST /api/orders/offer/accept [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 200 {"ok":false,"errors":[{"field":"offer","message":"You have no order offer."}]}
+POST /api/orders/offer/accept [operator] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/accept [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/offer/accept [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/offer/accept [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/offer/accept/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/offer/accept [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/offer/accept [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/offer/decline [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/offer/decline [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [restaurant] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [courier] restaurant-name=Missing&order-id=abc -> 200 {"ok":false,"errors":[{"field":"offer","message":"You have no order offer."}]}
+POST /api/orders/offer/decline [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 200 {"ok":false,"errors":[{"field":"offer","message":"You have no order offer."}]}
+POST /api/orders/offer/decline [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 200 {"ok":false,"errors":[{"field":"offer","message":"You have no order offer."}]}
+POST /api/orders/offer/decline [operator] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/offer/decline [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/orders/offer/decline [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/offer/decline [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/offer/decline/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/offer/decline [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/offer/decline [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders/reassign [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/orders/reassign [customer] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reassign [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reassign [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reassign [restaurant] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reassign [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reassign [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reassign [courier] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reassign [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reassign [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/orders/reassign [operator] restaurant-name=Missing&order-id=abc -> 400 {"ok":false,"errors":[{"field":"order-id","message":"Order id must be a positive whole number."}]}
+POST /api/orders/reassign [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+POST /api/orders/reassign [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Order was not found or is inaccessible."}]}
+GET /api/orders/reassign [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/orders/reassign [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/orders/reassign/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/orders/reassign [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/orders/reassign [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/restaurants/pause [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/restaurants/pause [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [restaurant] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/pause [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/pause [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/pause [courier] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [operator] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/pause [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/pause [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+GET /api/restaurants/pause [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/restaurants/pause [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/restaurants/pause/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/restaurants/pause [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/restaurants/pause [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/restaurants/reopen [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/restaurants/reopen [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [restaurant] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [courier] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/reopen [operator] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/reopen [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/restaurants/reopen [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+GET /api/restaurants/reopen [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/restaurants/reopen [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/restaurants/reopen/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/restaurants/reopen [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/restaurants/reopen [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/menus/status [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/menus/status [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [restaurant] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/status [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/status [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/status [courier] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [operator] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/status [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/menus/status [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/menus/status [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/menus/status/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/menus/status [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/menus/status [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/menus/update [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/menus/update [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [restaurant] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/update [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/update [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/update [courier] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [operator] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/update [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/menus/update [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/menus/update [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/menus/update/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/menus/update [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/menus/update [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/menus/add [no session] restaurant-name=Missing&order-id=abc -> 401 {"ok":false,"errors":[{"field":"session","message":"An authenticated session is required."}]}
+POST /api/menus/add [customer] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [customer] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [customer] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [restaurant] restaurant-name=Missing&order-id=abc -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/add [restaurant] restaurant-name=Missing&order-id=999999&reason=No+stock -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/add [restaurant] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 404 {"ok":false,"errors":[{"field":"permission","message":"Restaurant was not found or is inaccessible."}]}
+POST /api/menus/add [courier] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [courier] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [courier] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [operator] restaurant-name=Missing&order-id=abc -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [operator] restaurant-name=Missing&order-id=999999&reason=No+stock -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/menus/add [operator] restaurant-name=Missing&order-id=999999&item-id=x&name=X&price-cents=abc&status=available -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+GET /api/menus/add [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+PUT /api/menus/add [customer]  -> 405 Allow=POST {"ok":false,"errors":[{"field":"request","message":"Use POST for this endpoint."}]}
+POST /api/menus/add/extra [customer]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/menus/add [customer] bad=%GG -> 400 {"ok":false,"errors":[{"field":"request","message":"Request must be valid form encoding."}]}
+POST /api/menus/add [customer] <16386 bytes> -> 413 {"ok":false,"errors":[{"field":"request","message":"Request body is too large."}]}
+POST /api/orders [customer] restaurant-name=Boustan&item-name=Unknown&quantity=1 -> 200 {"ok":false,"errors":[{"field":"item-name","message":"Unknown is not on the Boustan menu."}]}
+POST /api/orders [customer] restaurant-name=Boustan&item-name=Fries&quantity=abc -> 200 {"ok":false,"errors":[{"field":"quantity","message":"Item 1 quantity must be a whole number."}]}
+POST /api/orders [customer] restaurant-name=Boustan&item-name=Fries -> 200 {"ok":false,"errors":[{"field":"quantity","message":"Each item needs a quantity."}]}
+POST /api/menus/update [restaurant] restaurant-name=Boustan&item-id=boustan-fries&price-cents=abc -> 400 {"ok":false,"errors":[{"field":"price","message":"Price must be a whole number of cents."}]}
+POST /api/menus/add [restaurant] restaurant-name=Boustan&name=X&price-cents=abc -> 400 {"ok":false,"errors":[{"field":"price","message":"Price must be a whole number of cents."}]}
+POST /api/menus/add [restaurant] restaurant-name=Boustan&name=X&price-cents=-1 -> 200 {"ok":false,"errors":[{"field":"price","message":"Price cannot be negative."}]}
+POST /api/menus/status [restaurant] restaurant-name=Boustan&item-id=missing&status=available -> 200 {"ok":false,"errors":[{"field":"item-id","message":"Menu item was not found."}]}
+POST /api/menus/status [restaurant] restaurant-name=Boustan&item-id=boustan-fries&status=bad -> 200 {"ok":false,"errors":[{"field":"status","message":"Choose available or sold out."}]}
+POST /api/restaurants/reopen [restaurant] restaurant-name=Boustan -> 403 {"ok":false,"errors":[{"field":"permission","message":"This role cannot perform the requested action."}]}
+POST /api/restaurants/pause [operator] restaurant-name=Closed+Diner -> 200 {"ok":false,"errors":[{"field":"status","message":"Closed restaurants cannot be paused."}]}
+POST /api/orders/unknown [operator]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/restaurants/unknown [operator]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}
+POST /api/menus/unknown [operator]  -> 404 {"ok":false,"errors":[{"field":"request","message":"Endpoint was not found."}]}

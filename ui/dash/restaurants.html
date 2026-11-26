@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+    <div class="page">
+
+        <!--Top bar: Logo & who is connected-->
+        <header class="topbar">
+            <a class="topbar-logo" href="restaurants.html">
+                <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+                <span>GitHungry</span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="map.html">Map</a>
+                <a href="restaurants.html" class="active">Restaurants</a>
+                <a href="my-orders.html">My orders</a>
+                <a href="history.html">Pricing &amp; History</a>
+            </nav>
+            <div class="user-info">
+                <span></span>
+                <a class="logout-link" href="login.html">Log out</a>
+            </div>
+        </header>
+
+        <!--Hero banner-->
+        <section class="hero">
+            <p class="hero-label">Local shawarma &middot; Montreal</p>
+            <h1>Local shawarma, delivered to your door.</h1>
+            <p>Browse menus, compare prices, and order from your favourite restaurants.</p>
+            <a class="view-btn" href="#restaurants">Browse restaurants</a>
+        </section>
+
+        <!--Accessible restaurants are loaded after the customer session check.-->
+        <h2 class="section-title" id="restaurants">Open now</h2>
+        <p id="page-message" class="empty-msg" role="status">Loading restaurants...</p>
+        <section class="restaurant-grid"></section>
+
+        <!--Output console: to write commands and errors-->
+        <details class="console-panel">
+            <summary>Output console</summary>
+            <ul class="output-console" id="output-console"></ul>
+        </details>
+
+    </div>
+    
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="session-helper.js"></script>
+    <script src="restaurants.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up GitHungry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    
+    <!--Logo Section-->
+    <div class="logo">
+        <img src="Images/logo-flower.png" alt="City of Montreal's famous red flower logo">
+        <span>GitHungry</span>
+    </div>
+
+    <!--Registration card-->
+    <main class="card">
+        <h1>Create your account</h1>
+        <p class="subtitle">Local shawarma, delivered to your door.</p>
+
+        <!--Error message hidden until needed-->
+        <p id="error" class="error" role="alert" hidden></p>
+        <p id="register-success" class="success" role="status" hidden>Account created. <a href="login.html">Log in to continue</a>.</p>
+
+        <form id="register-form">
+            <!--User picks a role-->
+            <label for="role">I am a</label>
+            <select id="role">
+                <option value="">Choose a role</option>
+                <option value="customer">Customer</option>
+                <option value="restaurant">Restaurant</option>
+                <option value="courier">Courier</option>
+            </select>
+
+            <!--Only shown when role "Restaurant" is picked-->
+            <div id="restaurant-field" hidden>
+                <label for="restaurant-name">Restaurant name</label>
+                <input id="restaurant-name" type="text" placeholder="Name of your restaurant">
+            </div>
+
+            <div class="name-row">
+                <div>
+                    <label for="first-name">First name</label>
+                    <input id="first-name" type="text" placeholder="First name">
+                </div>
+                <div>
+                    <label for="last-name">Last name</label>
+                    <input id="last-name" type="text" placeholder="Last name">
+                </div>
+            </div>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+
+            <label for="password">Password</label>
+            <div class="password-row">
+                <input id="password" type="password" placeholder="Create a password">
+
+                <!--Eye button-->
+                <button type="button" id="toggle" class="eye">
+                    <span id="eye-open">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </span>
+                    <span id="eye-closed" hidden>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" type="password" placeholder="Re-enter your password">
+
+            <button type="submit" class="login-btn">Create account</button>
+        </form>
+
+        <!--Link to login page-->
+        <p class="register-text">Already have an account? <a href="login.html">Log in</a></p>
+    </main>
+
+    <script src="output-console.js"></script>
+    <script src="api-client.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

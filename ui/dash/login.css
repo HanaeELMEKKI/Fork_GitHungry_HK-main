@@ -1,0 +1,170 @@
+/*Theme colors*/
+:root {
+    --red: #e0212b;
+    --dark-red: #b8141d;
+    --grey: #d9d9d9;
+    --text-grey: #6b6b6b;
+}
+
+/*Page background & font*/
+body {
+    margin: 0;
+    padding: 40px 16px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    background: #ffffff;
+}
+
+/*Logo*/
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;  
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.logo img{
+    height: 56px;
+}
+
+.logo span{
+    font-size: 44px;
+    font-weight: 600;
+    color: #222222;
+}
+
+/*Card: white box with thin border*/
+.card {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 56px;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+h1{
+    margin: 0 0 8px;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 0 0 32px;
+    color: var(--text-grey);
+}
+
+/*Labels & text fields*/
+label {
+    display: block;
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-grey);
+}
+
+input, select {
+    width: 100%;
+    box-sizing: border-box;  
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid var(--grey);
+    font-family: inherit;
+    font-size: 17px;
+}
+
+input::placeholder {
+    color: #c4c4c4;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-bottom: 2px solid var(--red); 
+}
+
+/*Role dropdown on registration page*/
+select {
+    background: white;
+}
+
+/*Password field + eye button*/
+.password-row{
+    position: relative;
+}
+
+.eye {
+    position: absolute;
+    right: 0;
+    top: 12px;
+    background: none;
+    border: none;
+    color: var(--text-grey);
+    cursor: pointer;
+    padding: 0;
+}
+
+/*Main red button*/
+.login-btn{
+    display: block;
+    width: 100%;
+    margin-top: 40px;
+    padding: 16px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 30px;   
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.login-btn:hover{
+    background: var(--dark-red);
+}
+
+/*Error message box (hidden until message is shown)*/
+.error {
+    background: #fff1f1;
+    color: var(--dark-red);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+/*Link to registration page*/
+.register-text {
+    text-align: center;
+    margin: 32px 0 0;
+    color: var(--text-grey);
+}
+
+.register-text a {
+    color: var(--red);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/*First name & last name on registration page*/
+.name-row {
+    display: flex;
+    gap: 16px;
+}
+
+.name-row div {
+    flex: 1;
+    min-width: 0;
+}
+
+/*Inline integration feedback and pending requests.*/
+.success {
+    background: #e6f6ec;
+    color: #1a7f45;
+    padding: 12px;
+    border-radius: 8px;
+}
+.error { white-space: pre-line; }
+button:disabled { cursor: not-allowed; opacity: 0.65; }
+[hidden] { display: none !important; }

@@ -1,0 +1,427 @@
+/*Styles for the map page (map.html)
+Colors, fonts from login.css.
+Top bar from dashboard.css.
+Console from orders.css.
+Buttons from restaurant.css*/
+
+/*Shows only the links and sections that belong to the logged-in role*/
+#map-app[data-role="customer"] [data-for]:not([data-for~="customer"]),
+#map-app[data-role="restaurant"] [data-for]:not([data-for~="restaurant"]),
+#map-app[data-role="courier"] [data-for]:not([data-for~="courier"]),
+#map-app[data-role="operator"] [data-for]:not([data-for~="operator"]) {
+    display: none;
+}
+
+/*Page layout: map -> left side & infos -> right side*/
+.map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+/*Keep the role-aware navigation and long account names within this page.*/
+#map-app .topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#map-app .topbar-nav {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+#map-app .user-info {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+#map-app .user-info span,
+.info-row span:last-child,
+.detail-top .card-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.map-panel, .side-column {
+    min-width: 0;
+}
+
+/*City map: grey blocks with white streets*/
+.map-panel {
+    display: flex;
+    flex-direction: column;
+    height: 560px;
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    background-color: #f1f1f1;
+    background-image:
+        linear-gradient(white 8px, transparent 8px),
+        linear-gradient(90deg, white 8px, transparent 8px);
+    background-size: 80px 80px;
+}
+
+.map-canvas {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/*Message shown when there is nothing to draw*/
+.map-empty {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    padding: 10px 20px;
+    transform: translate(-50%, -50%);
+    border-radius: 30px;
+    background: white;
+    color: var(--text-grey);
+    font-weight: 600;
+}
+
+/*Hide the map message once there are markers on the map*/
+.map-canvas:has(.marker) .map-empty {
+    display: none;
+}
+
+/*Hide marker labels when Show labels is unchecked*/
+#map-app:has(#labels-toggle:not(:checked)) .marker-label {
+    display: none;
+}
+
+/*Side column cards*/
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.info-card {
+    padding: 24px;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background: white;
+}
+
+.card-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.card-text {
+    margin: 0;
+    color: var(--text-grey);
+    line-height: 1.5;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 14px;
+}
+
+.info-row span:first-child {
+    color: var(--text-grey);
+}
+
+#info-role {
+    text-transform: capitalize;
+}
+
+/*Quick stats*/
+.stats {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.stat {
+    flex: 1;
+    padding: 12px 0;
+    border-radius: 12px;
+    background: #f6f6f6;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.stat span {
+    color: var(--text-grey);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/*Show labels toggle*/
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    color: #222222;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.toggle input {
+    width: auto;
+    margin: 0;
+}
+
+/*Reset with a confirmation step*/
+.reset-inline {
+    margin-top: 16px;
+}
+
+.reset-inline summary {
+    color: var(--red);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.reset-inline p {
+    margin: 10px 0 12px;
+    color: var(--text-grey);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/*Restaurant markers: colored dot with a label*/
+.marker {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.marker-dot {
+    display: inline-block;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.marker:hover .marker-dot {
+    transform: scale(1.15);
+}
+
+.marker > .marker-dot, .marker > .courier-dot { display: block; }
+
+.marker:focus-visible {
+    outline: 2px solid #222222;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.marker-label {
+    position: absolute;
+    left: 31px;
+    top: 0;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 160px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    background: white;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    pointer-events: none;
+}
+
+.label-left .marker-label { left: auto; right: 31px; }
+.marker:hover, .marker:focus-visible, .marker.selected { z-index: 2; }
+
+/*Queue colors: short, building, long*/
+.dot-short {
+    background: #2e9e5b;
+}
+
+.dot-building {
+    background: #f0a020;
+}
+
+.dot-long {
+    background: var(--red);
+}
+
+/*Reserve the map panel's lower area for legends, outside the live marker canvas.*/
+.map-legends {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 12px 16px 16px;
+}
+
+.map-legend {
+    box-sizing: border-box;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    background: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-item .marker-dot {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+    box-shadow: none;
+}
+
+/*Courier markers: square badge*/
+.marker-courier {
+    cursor: default;
+}
+
+.courier-dot {
+    display: inline-block;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 3px solid white;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/*Courier colors: idle, assigned, carrying*/
+.courier-idle {
+    background: #6b7a8d;
+}
+
+.courier-assigned {
+    background: #8e5bd6;
+}
+
+.courier-carrying {
+    background: #1f6fd1;
+}
+
+.legend-item .courier-dot {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+    box-shadow: none;
+}
+
+/*Selected restaurant marker*/
+.marker.selected .marker-dot {
+    box-shadow: 0 0 0 3px #222222, 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/*Restaurant details panel*/
+.detail-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-top .card-title {
+    margin: 0;
+}
+
+.detail-close {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--text-grey);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.restaurant-detail .card-text {
+    margin-top: 12px;
+}
+
+/*Order queue*/
+.order-list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-note {
+    margin-left: auto;
+    color: var(--text-grey);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/*Quick actions*/
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.detail-actions .action-btn,
+.detail-actions .pause-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .map-layout { grid-template-columns: minmax(0, 1fr); }
+    #map-app .topbar-nav { order: 3; width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .map-panel { height: 480px; }
+    .info-card { padding: 18px; }
+    .info-row, .detail-top { flex-wrap: wrap; }
+}
