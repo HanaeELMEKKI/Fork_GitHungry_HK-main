@@ -4,7 +4,7 @@ x-demo:
 
 services:
   app:
-    image: ghcr.io/your-team/your-repo-app:0123456789abcdef0123456789abcdef01234567
+    image: ghcr.io/hanaeelmekki/fork_githungry_hk-main-app:34927a955b400d731111a55f1dadb333771d6cf3
     environment:
       SERVER_PORT: "8080"
       SERVER_ADDRESS: "0.0.0.0"
